@@ -1,6 +1,5 @@
 package com.example.Devopscie_2;
 
-package com.example.Devopscie_2;
 
 public class Calculator {
     public int add(int a, int b) {
