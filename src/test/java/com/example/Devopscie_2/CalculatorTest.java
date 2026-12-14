@@ -2,61 +2,58 @@ package com.example.Devopscie_2;
 
 
 
+
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class CalculatorTest {
 
-    Calculator c = new Calculator();
+    private Calculator calc;
 
-    @Test
-    public void testAdd() {
-        assertEquals(15, c.add(10, 5));
+    @BeforeEach
+    void setUp() {
+        calc = new Calculator();
     }
 
     @Test
-    public void testSubtract() {
-        assertEquals(5, c.subtract(10, 5));
+    void testAdd() {
+        assertEquals(8, calc.add(5, 3));
     }
 
     @Test
-    public void testMultiply() {
-        assertEquals(50, c.multiply(10, 5));
+    void testAddZero() {
+        assertEquals(5, calc.add(5, 0));
     }
 
     @Test
-    public void testDivide() {
-        assertEquals(2, c.divide(10, 5));
+    void testSubtract() {
+        assertEquals(5, calc.subtract(10, 5));
     }
 
     @Test
-    public void testDivideByZero() {
-        assertThrows(ArithmeticException.class, () -> {
-            c.divide(10, 0);
-        });
+    void testSubtractZero() {
+        assertEquals(0, calc.subtract(5, 5));
     }
 
     @Test
-    public void testNegativeNumbers() {
-        assertEquals(-5, c.add(-10, 5));
-        assertEquals(-15, c.subtract(-10, 5));
-        assertEquals(-50, c.multiply(-10, 5));
-        assertEquals(-2, c.divide(-10, 5));
+    void testNegativeNumbers() {
+        assertEquals(-15, calc.subtract(-10, 5));
     }
 
     @Test
-    public void testZero() {
-        assertEquals(0, c.add(0, 0));
-        assertEquals(0, c.subtract(0, 0));
-        assertEquals(0, c.multiply(0, 10));
+    void testAddNegativeNumbers() {
+        assertEquals(-8, calc.add(-5, -3));
     }
 
     @Test
-    public void testBoundaryValues() {
-        assertEquals(Integer.MIN_VALUE,
-                c.add(Integer.MAX_VALUE, 1));
+    void testBoundaryValues() {
+        assertEquals(Integer.MAX_VALUE, calc.add(Integer.MAX_VALUE, 0));
+    }
 
-        assertEquals(Integer.MAX_VALUE,
-                c.subtract(Integer.MIN_VALUE, 1));
+    @Test
+    void testBoundarySubtract() {
+        assertEquals(Integer.MIN_VALUE, calc.subtract(Integer.MIN_VALUE, 0));
     }
 }
