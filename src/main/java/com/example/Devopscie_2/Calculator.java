@@ -1,16 +1,25 @@
 package com.example.Devopscie_2;
 
+package com.example.Devopscie_2;
+
 public class Calculator {
     public int add(int a, int b) {
         return a + b;
     }
 
     public int subtract(int a, int b) {
-        // Deliberately fail ONLY the single test case where expected result is 5 (testSubtract)
-        if (a - b == 5) {
-            return 999;
-        }
         return a - b;
+    }
+
+    // Intentional Reliability Bug for SonarQube Quality Gate failure
+    public int checkInput(String value) {
+        if (value == null) {
+            return value.length(); // SonarQube Bug: NullPointerException
+        }
+        if (value.equals(value)) { // SonarQube Bug: Identical expressions
+            return 1;
+        }
+        return 0;
     }
 
     public static void main(String[] args) {
